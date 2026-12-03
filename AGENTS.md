@@ -20,6 +20,10 @@ file is about changing it.
 | `tests/conftest.py` | synthetic disk builders (GPT/MBR by hand, ext4, NTFS, LVM2 PV, E01 via `ewfacquire`) and `stripe()` / `stripe_raid5()` |
 | `tests/test_*.py` | one file per concern: probe, loader, stream, E01, output hygiene, hardening, sectors, budget, NTFS, LVM, RAID-5 |
 
+## Skills
+
+- [extend-disk-layout](.agents/skills/extend-disk-layout/SKILL.md): how the four layers fit together and where to start when adding support for new disk setups, RAID levels, hardware RAID controllers, filesystem checks, file-naming rules, or `mount-plan` targets. Read this before extending the codebase.
+
 ## Rules that are easy to break
 
 - **`raid_loader.py` stays self-contained**: standard library and dissect imports
