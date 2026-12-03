@@ -1,0 +1,18 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "dissect-disk-layout-auto"
+version = "0.1.0"
+description = "Registers the dissect-disk-layout loader in every Python process of the environment"
+requires-python = ">=3.10"
+dependencies = ["dissect-disk-layout"]
+
+# The wheel holds only the .pth file, installed at the top of site-packages: Python
+# runs its import line at startup, which registers the loader with dissect.target.
+[tool.hatch.build.targets.wheel]
+bypass-selection = true
+
+[tool.hatch.build.targets.wheel.force-include]
+"dissect_disk_layout_auto.pth" = "dissect_disk_layout_auto.pth"

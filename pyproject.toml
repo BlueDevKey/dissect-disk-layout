@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dissect-disk-layout"
+version = "0.1.0"
+description = "Multi-disk and hardware-RAID layout resolver, loader and mount planner for dissect.target"
+requires-python = ">=3.10"
+dependencies = ["dissect.target==3.25.1"]
+
+[project.optional-dependencies]
+full = ["dissect.target[full]==3.25.1"]
+test = ["dissect.target[full]==3.25.1", "pytest"]
+
+[project.scripts]
+dissect-raid-probe = "dissect_raid.probe:main"
+target-layout = "dissect_layout.cli:main"
+
+[tool.setuptools]
+packages = ["dissect_raid", "dissect_layout"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
